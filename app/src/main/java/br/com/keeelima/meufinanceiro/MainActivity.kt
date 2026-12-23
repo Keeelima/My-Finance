@@ -239,11 +239,23 @@ private fun BillDialog(month: YearMonth, defaultDay: Int, bill: Bill?, onDismiss
     val day = dayText.toIntOrNull()
     val parsed = amount.replace(",", ".").toDoubleOrNull()
     val valid = name.isNotBlank() && parsed != null && parsed > 0 && day != null && day in 1..month.lengthOfMonth()
+    val fieldColors = OutlinedTextFieldDefaults.colors(
+        focusedTextColor = White,
+        unfocusedTextColor = White,
+        disabledTextColor = Muted,
+        focusedContainerColor = Panel2,
+        unfocusedContainerColor = Panel2,
+        focusedBorderColor = Accent,
+        unfocusedBorderColor = Muted,
+        focusedLabelColor = Accent,
+        unfocusedLabelColor = Muted,
+        cursorColor = Accent
+    )
     AlertDialog(onDismissRequest = onDismiss, title = { Text(if (bill == null) "Nova conta" else "Editar conta", color = White) },
         text = { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Nome da conta") }, singleLine = true)
-            OutlinedTextField(value = amount, onValueChange = { amount = it.filter { c -> c.isDigit() || c == ',' || c == '.' } }, label = { Text("Valor (R$)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
-            OutlinedTextField(value = dayText, onValueChange = { dayText = it.filter(Char::isDigit).take(2) }, label = { Text("Dia do mês (1 a ${month.lengthOfMonth()})") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true)
+            OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Nome da conta") }, singleLine = true, colors = fieldColors)
+            OutlinedTextField(value = amount, onValueChange = { amount = it.filter { c -> c.isDigit() || c == ',' || c == '.' } }, label = { Text("Valor (R$)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true, colors = fieldColors)
+            OutlinedTextField(value = dayText, onValueChange = { dayText = it.filter(Char::isDigit).take(2) }, label = { Text("Dia do mês (1 a ${month.lengthOfMonth()})") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true, colors = fieldColors)
         } },
         confirmButton = { TextButton(enabled = valid, onClick = { onSave(name.trim(), (parsed!! * 100).toLong(), day!!) }) { Text("Salvar", color = Accent) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar", color = Muted) } }, containerColor = Panel)
